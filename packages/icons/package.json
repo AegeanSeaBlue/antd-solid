@@ -1,0 +1,39 @@
+{
+  "name": "@antd-solid/icons",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Solid 2 icon components generated from @ant-design/icons-svg.",
+  "license": "MIT",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "browser": "./dist/index.js",
+      "node": "./dist-ssr/index.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "dist-ssr",
+    "src"
+  ],
+  "scripts": {
+    "build": "vite build && vite build --mode ssr && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ant-design/icons-svg": "4.6.0"
+  },
+  "peerDependencies": {
+    "solid-js": "^2.0.0",
+    "@solidjs/web": "^2.0.0"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "3.0.1",
+    "@solidjs/web": "2.0.5",
+    "solid-js": "2.0.6",
+    "vite": "8.4.6"
+  }
+}
