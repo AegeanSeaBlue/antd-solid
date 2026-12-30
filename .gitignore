@@ -10,3 +10,4 @@ coverage
 /.history
 
 packages/components/dist-ssr/*
+packages/cssinjs/dist-ssr/*
