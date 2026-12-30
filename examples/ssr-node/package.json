@@ -1,0 +1,20 @@
+{
+  "name": "@antd-solid/example-ssr-node",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node server.mjs"
+  },
+  "dependencies": {
+    "@antd-solid/cssinjs": "workspace:*",
+    "@solidjs/web": "2.0.5",
+    "antd-solid": "workspace:*",
+    "solid-js": "2.0.6"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "3.0.1",
+    "vite": "8.4.6"
+  }
+}
