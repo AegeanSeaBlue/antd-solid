@@ -1,0 +1,223 @@
+{
+  "name": "antd-solid",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Ant Design v6 components for Solid 2: CSS-in-JS, theming, i18n and SSR.",
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "browser": "./dist/index.js",
+      "node": "./dist-ssr/index.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./button": {
+      "types": "./dist/types/button/index.d.ts",
+      "browser": "./dist/button/index.js",
+      "node": "./dist-ssr/button/index.js",
+      "import": "./dist/button/index.js",
+      "default": "./dist/button/index.js"
+    },
+    "./input": {
+      "types": "./dist/types/input/index.d.ts",
+      "browser": "./dist/input/index.js",
+      "node": "./dist-ssr/input/index.js",
+      "import": "./dist/input/index.js",
+      "default": "./dist/input/index.js"
+    },
+    "./typography": {
+      "types": "./dist/types/typography/index.d.ts",
+      "browser": "./dist/typography/index.js",
+      "node": "./dist-ssr/typography/index.js",
+      "import": "./dist/typography/index.js",
+      "default": "./dist/typography/index.js"
+    },
+    "./space": {
+      "types": "./dist/types/space/index.d.ts",
+      "browser": "./dist/space/index.js",
+      "node": "./dist-ssr/space/index.js",
+      "import": "./dist/space/index.js",
+      "default": "./dist/space/index.js"
+    },
+    "./flex": {
+      "types": "./dist/types/flex/index.d.ts",
+      "browser": "./dist/flex/index.js",
+      "node": "./dist-ssr/flex/index.js",
+      "import": "./dist/flex/index.js",
+      "default": "./dist/flex/index.js"
+    },
+    "./divider": {
+      "types": "./dist/types/divider/index.d.ts",
+      "browser": "./dist/divider/index.js",
+      "node": "./dist-ssr/divider/index.js",
+      "import": "./dist/divider/index.js",
+      "default": "./dist/divider/index.js"
+    },
+    "./layout": {
+      "types": "./dist/types/layout/index.d.ts",
+      "browser": "./dist/layout/index.js",
+      "node": "./dist-ssr/layout/index.js",
+      "import": "./dist/layout/index.js",
+      "default": "./dist/layout/index.js"
+    },
+    "./grid": {
+      "types": "./dist/types/grid/index.d.ts",
+      "browser": "./dist/grid/index.js",
+      "node": "./dist-ssr/grid/index.js",
+      "import": "./dist/grid/index.js",
+      "default": "./dist/grid/index.js"
+    },
+    "./splitter": {
+      "types": "./dist/types/splitter/index.d.ts",
+      "browser": "./dist/splitter/index.js",
+      "node": "./dist-ssr/splitter/index.js",
+      "import": "./dist/splitter/index.js",
+      "default": "./dist/splitter/index.js"
+    },
+    "./masonry": {
+      "types": "./dist/types/masonry/index.d.ts",
+      "browser": "./dist/masonry/index.js",
+      "node": "./dist-ssr/masonry/index.js",
+      "import": "./dist/masonry/index.js",
+      "default": "./dist/masonry/index.js"
+    },
+    "./empty": {
+      "types": "./dist/types/empty/index.d.ts",
+      "browser": "./dist/empty/index.js",
+      "node": "./dist-ssr/empty/index.js",
+      "import": "./dist/empty/index.js",
+      "default": "./dist/empty/index.js"
+    },
+    "./tag": {
+      "types": "./dist/types/tag/index.d.ts",
+      "browser": "./dist/tag/index.js",
+      "node": "./dist-ssr/tag/index.js",
+      "import": "./dist/tag/index.js",
+      "default": "./dist/tag/index.js"
+    },
+    "./badge": {
+      "types": "./dist/types/badge/index.d.ts",
+      "browser": "./dist/badge/index.js",
+      "node": "./dist-ssr/badge/index.js",
+      "import": "./dist/badge/index.js",
+      "default": "./dist/badge/index.js"
+    },
+    "./avatar": {
+      "types": "./dist/types/avatar/index.d.ts",
+      "browser": "./dist/avatar/index.js",
+      "node": "./dist-ssr/avatar/index.js",
+      "import": "./dist/avatar/index.js",
+      "default": "./dist/avatar/index.js"
+    },
+    "./card": {
+      "types": "./dist/types/card/index.d.ts",
+      "browser": "./dist/card/index.js",
+      "node": "./dist-ssr/card/index.js",
+      "import": "./dist/card/index.js",
+      "default": "./dist/card/index.js"
+    },
+    "./descriptions": {
+      "types": "./dist/types/descriptions/index.d.ts",
+      "browser": "./dist/descriptions/index.js",
+      "node": "./dist-ssr/descriptions/index.js",
+      "import": "./dist/descriptions/index.js",
+      "default": "./dist/descriptions/index.js"
+    },
+    "./collapse": {
+      "types": "./dist/types/collapse/index.d.ts",
+      "browser": "./dist/collapse/index.js",
+      "node": "./dist-ssr/collapse/index.js",
+      "import": "./dist/collapse/index.js",
+      "default": "./dist/collapse/index.js"
+    },
+    "./image": {
+      "types": "./dist/types/image/index.d.ts",
+      "browser": "./dist/image/index.js",
+      "node": "./dist-ssr/image/index.js",
+      "import": "./dist/image/index.js",
+      "default": "./dist/image/index.js"
+    },
+    "./carousel": {
+      "types": "./dist/types/carousel/index.d.ts",
+      "browser": "./dist/carousel/index.js",
+      "node": "./dist-ssr/carousel/index.js",
+      "import": "./dist/carousel/index.js",
+      "default": "./dist/carousel/index.js"
+    },
+    "./app": {
+      "types": "./dist/types/app/index.d.ts",
+      "browser": "./dist/app/index.js",
+      "node": "./dist-ssr/app/index.js",
+      "import": "./dist/app/index.js",
+      "default": "./dist/app/index.js"
+    },
+    "./config-provider": {
+      "types": "./dist/types/config-provider/index.d.ts",
+      "browser": "./dist/config-provider/index.js",
+      "node": "./dist-ssr/config-provider/index.js",
+      "import": "./dist/config-provider/index.js",
+      "default": "./dist/config-provider/index.js"
+    },
+    "./theme": {
+      "types": "./dist/types/theme/index.d.ts",
+      "browser": "./dist/theme/index.js",
+      "node": "./dist-ssr/theme/index.js",
+      "import": "./dist/theme/index.js",
+      "default": "./dist/theme/index.js"
+    },
+    "./locale": {
+      "types": "./dist/types/locale/index.d.ts",
+      "browser": "./dist/locale/index.js",
+      "node": "./dist-ssr/locale/index.js",
+      "import": "./dist/locale/index.js",
+      "default": "./dist/locale/index.js"
+    },
+    "./locale/zh_CN": {
+      "types": "./dist/types/locale/zh_CN.d.ts",
+      "browser": "./dist/locale/zh_CN.js",
+      "node": "./dist-ssr/locale/zh_CN.js",
+      "import": "./dist/locale/zh_CN.js",
+      "default": "./dist/locale/zh_CN.js"
+    },
+    "./locale/en_US": {
+      "types": "./dist/types/locale/en_US.d.ts",
+      "browser": "./dist/locale/en_US.js",
+      "node": "./dist-ssr/locale/en_US.js",
+      "import": "./dist/locale/en_US.js",
+      "default": "./dist/locale/en_US.js"
+    },
+    "./reset.css": "./dist/reset.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "dist-ssr",
+    "src",
+    "reset.css"
+  ],
+  "scripts": {
+    "build": "vite build && vite build --mode ssr && tsc -p tsconfig.build.json && cp reset.css dist/reset.css",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ant-design/colors": "8.0.1",
+    "@ant-design/fast-color": "3.0.1",
+    "@antd-solid/cssinjs": "workspace:*",
+    "@antd-solid/foundation": "workspace:*",
+    "@antd-solid/icons": "workspace:*"
+  },
+  "peerDependencies": {
+    "solid-js": "^2.0.0",
+    "@solidjs/web": "^2.0.0"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "3.0.1",
+    "@solidjs/web": "2.0.5",
+    "solid-js": "2.0.6",
+    "vite": "8.4.6"
+  }
+}

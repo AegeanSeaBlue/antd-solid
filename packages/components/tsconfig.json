@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@antd-solid/cssinjs": [
+        "../cssinjs/src/index.ts"
+      ],
+      "@antd-solid/foundation": [
+        "../foundation/src/index.ts"
+      ],
+      "@antd-solid/icons": [
+        "../icons/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ]
+}
