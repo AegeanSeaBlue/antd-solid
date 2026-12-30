@@ -7,7 +7,11 @@
 - 基准：`antd@6.7.5` 的 token 与样式体系（不依赖 React）
 - 当前阶段：M0 / M2 基础设施、基础与布局组件，以及数据展示组件（Avatar、Badge、Card、Carousel、Collapse、Descriptions、Empty、Image、Tag）；另有 Button、Input、Typography、Space、Flex、Divider、Grid、Layout、Splitter、Masonry、App、ConfigProvider、主题、locale、icons、cssinjs
 
-**注意：本项目下所有代码均由VibeCoding(opencode+openidea)方式主导生成，极少有人工修改，也不推荐人工修改。**
+## Agent
+
+**opencode+openidea+deepseek-v4.1-flash**
+
+注意：本项目下所有代码均由Agent主导，极少有人工修改，也不推荐人工修改。
 
 ## 快速开始
 
