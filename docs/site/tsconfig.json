@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@antd-solid/cssinjs": ["../../packages/cssinjs/src/index.ts"],
+      "@antd-solid/foundation": ["../../packages/foundation/src/index.ts"],
+      "@antd-solid/icons": ["../../packages/icons/src/index.ts"],
+      "antd-solid": ["../../packages/components/src/index.ts"],
+      "antd-solid/locale/zh_CN": ["../../packages/components/src/locale/zh_CN.ts"],
+      "antd-solid/locale/en_US": ["../../packages/components/src/locale/en_US.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}
