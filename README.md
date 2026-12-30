@@ -1,6 +1,6 @@
 # antd-solid
 
-基于 **Solid 2** 与 **antd v6 设计体系** 的 Solid-first 组件库。内置 CSS-in-JS、主题/暗色/紧凑算法、按需引入与 tree-shaking、国际化与 SSR（样式提取 + hydration）。
+基于 **Solid v2** 与 **antd v6** 设计体系的组件库。内置 CSS-in-JS、主题/暗色/紧凑算法、按需引入与 tree-shaking、国际化与 SSR（样式提取 + hydration）。
 
 - 运行时：`solid-js@2.0.6`、`@solidjs/web@2.0.5`
 - 工具链：Vite 8 + `@solidjs/vite-plugin@3` + TypeScript 7 + Vitest 5
@@ -127,7 +127,7 @@ pnpm size             # 输出各子路径入口的 gzip 体积
 
 ## 设计原则
 
-- **Solid-first**：使用 Solid 2 的细粒度响应式、`createMemo` 同步样式注册、`merge`/`omit`、函数 ref、`<Ctx value>` 等原生形态；不提供 React 兼容层。
+- **Solid**：使用 Solid v2 的细粒度响应式、`createMemo` 同步样式注册、`merge`/`omit`、函数 ref、`<Ctx value>` 等原生形态；不提供 React 兼容层。
 - **按需引入**：根入口可 tree-shake，同时提供 `antd-solid/button`、`antd-solid/locale/zh_CN`、`antd-solid/reset.css` 等子路径导出。
 - **双端构建**：每个包含 JSX 的包同时产出 `dist/`（DOM）与 `dist-ssr/`（SSR），通过 `browser`/`node` 条件导出自动选择。
 - **无顶层副作用**：组件入口仅做导出；CSS 在组件渲染时通过 `useStyleRegister` 按需注册。
