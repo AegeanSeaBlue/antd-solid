@@ -12,3 +12,7 @@ coverage
 packages/components/dist-ssr/*
 packages/cssinjs/dist-ssr/*
 packages/icons/dist-ssr/*
+
+pnpm-lock.yaml
+pnpm-workspace.yaml
+
