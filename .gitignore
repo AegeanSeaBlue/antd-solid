@@ -11,3 +11,4 @@ coverage
 
 packages/components/dist-ssr/*
 packages/cssinjs/dist-ssr/*
+packages/icons/dist-ssr/*
