@@ -53,7 +53,7 @@
 
 按 `PLAN.md` 里程碑分批交付，尚未实现：InputNumber、Checkbox、Radio、Switch、Rate、Slider、Select、AutoComplete、Mentions、Form、Alert、Message、Notification、Modal、Popconfirm、Progress、Result、Skeleton、Spin、Watermark、Drawer、Tooltip、Popover、Statistic、Timeline、Tabs、List、QRCode、Segmented、Breadcrumb、Dropdown、Menu、Pagination、Steps、Anchor、Affix、FloatButton、Tour、DatePicker/TimePicker、Calendar、Cascader、TreeSelect、Tree、Transfer、Upload、Table、ColorPicker。
 
-## Solid-first 差异（与 antd/React 对比）
+## Solid 差异（与 antd/React 对比）
 
 | 主题 | antd（React） | antd-solid（Solid 2） |
 | --- | --- | --- |

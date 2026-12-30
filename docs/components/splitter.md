@@ -182,5 +182,5 @@ function ResizableSplitter() {
 - 仅支持 `Splitter.Panel` 作为面板子节点；不会像 React 版那样检查任意子元素的 props，非 `Panel` 节点会被忽略。
 - `layout` 与 `collapsibleIcon` 为兼容别名保留；新代码请使用 `orientation` 与 `collapsible.icon`。
 - 折叠条支持 Enter/Space 键盘操作；拖拽条本身暂无方向键调整尺寸的键盘实现。
-- `splitterStyle` 为 Solid-first 样式函数（token 为传入参数），`prepareSplitterToken` 可用于组合自定义 token。
+- `splitterStyle` 为 Solid 样式函数（token 为传入参数），`prepareSplitterToken` 可用于组合自定义 token。
 - SSR 首屏面板按 `size` / `defaultSize` 渲染，容器实际 px 尺寸测量与拖拽监听均在客户端 `onSettled` 之后进行。

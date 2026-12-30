@@ -16,3 +16,5 @@ packages/icons/dist-ssr/*
 pnpm-lock.yaml
 pnpm-workspace.yaml
 
+package-lock.json
+

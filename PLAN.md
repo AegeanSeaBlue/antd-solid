@@ -242,7 +242,7 @@ seed token + theme.token 覆写
 
 ### 5.1 API 设计原则
 
-| 维度 | 设计（Solid-first） | 说明 |
+| 维度 | 设计（Solid） | 说明 |
 | --- | --- | --- |
 | class/style | 主 API 为 `class` / `style`，直接支持 Solid 2 的字符串/数组/对象 `class` 写法 | 不提供 `className` React 别名（迁移文档给出替换方式） |
 | Props 形态 | 属性传值，不传访问器；组件内部通过 `props.xxx` 读取保持响应式 | 复杂配置需要动态值时传函数/getter 并显式命名（如 `getPopupContainer` 仍可按 antd 语义接收函数） |
