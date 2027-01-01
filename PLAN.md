@@ -6,14 +6,14 @@
 
 ---
 
-## 当前进度快照（2026-12-30）
+## 当前进度快照（2027-01-01）
 
 - **已实现包**：`@antd-solid/cssinjs`、`@antd-solid/foundation`（`createControllable`）、`@antd-solid/icons`（24 图标）、`antd-solid`（组件/主题/locale）。
-- **已实现组件**：`Button`、`Input`/`TextArea`、`Typography`、`Space`、`Flex`、`Divider`、`Grid`（`Row`/`Col`/`useBreakpoint`）、`Layout`/`Header`/`Content`/`Footer`/`Sider`、`Splitter`/`Splitter.Panel`、`Masonry`、`Avatar`/`Avatar.Group`、`Badge`/`Badge.Ribbon`、`Card`/`Card.Grid`/`Card.Meta`、`Carousel`、`Collapse`/`Collapse.Panel`、`Descriptions`/`Descriptions.Item`/`Description`、`Empty`、`Image`/`Image.PreviewGroup`、`Tag`/`Tag.CheckableTag`/`Tag.CheckableTagGroup`、`App`（反馈句柄占位）、`ConfigProvider`。
+- **已实现组件**：`Button`、`Input`/`TextArea`、`Typography`、`Space`、`Flex`、`Divider`、`Grid`（`Row`/`Col`/`useBreakpoint`）、`Layout`/`Header`/`Content`/`Footer`/`Sider`、`Splitter`/`Splitter.Panel`、`Masonry`、`Avatar`/`Avatar.Group`、`Badge`/`Badge.Ribbon`、`Card`/`Card.Grid`/`Card.Meta`、`Carousel`、`Collapse`/`Collapse.Panel`、`Descriptions`/`Descriptions.Item`/`Description`、`Empty`、`Image`/`Image.PreviewGroup`、`Tag`/`Tag.CheckableTag`/`Tag.CheckableTagGroup`、`Alert`/`Alert.ErrorBoundary`、`Progress`、`Result`、`Skeleton`/`Skeleton.Button`/`Avatar`/`Input`/`Image`/`Node`、`Spin`（含 `setDefaultIndicator`）、`Watermark`（含 `WatermarkContext`/`usePanelRef`）、`App`（反馈句柄占位）、`ConfigProvider`。
 - **主题与国际化**：antd v6 seed/map/alias token、default/dark/compact 算法、嵌套 `ConfigProvider`、运行时主题切换、`zh_CN`/`en_US`、动态 locale。
-- **构建与导出**：每包双产物 `dist/`（DOM）+ `dist-ssr/`（SSR）与类型；26 个子路径 exports（含 `reset.css`）；`browser`/`node` 条件自动切换。
-- **验证**：客户端测试 75 项 + SSR 测试 5 项全部通过；`pnpm typecheck` 全绿；`pnpm build` 全包通过；`playground`、`examples/vite-basic`、`examples/ssr-node` 构建通过；jsdom hydration 冒烟通过（`pnpm test:hydration`，无报错、点击/输入交互正常、样式无重复）；Button 样式与 Wave 波纹、Grid/Splitter/Masonry 与 9 个数据展示组件已对照 antd v6.7.5 源码/实际 DOM 与 CSS 逐项核对；文档站 37 项浏览器交互检查通过（无控制台警告/错误）。
-- **文档**：`README.md`、`docs/README.md`、`docs/getting-started.md`、`docs/theme.md`、`docs/i18n.md`、`docs/cssinjs.md`、`docs/ssr.md`、`docs/compatibility.md`、`docs/migration.md` 与 21 篇组件文档；Solid 2 文档站 `docs/site`（`pnpm docs:dev`，http://localhost:5174）已上线，左侧导航包含「指南 / 组件 / 布局 / 数据展示 / 更多」分组（布局组含 `Divider`、`Flex`、`Grid`、`Layout`、`Masonry`、`Space`、`Splitter`，数据展示组含 `Avatar`、`Badge`、`Card`、`Carousel`、`Collapse`、`Descriptions`、`Empty`、`Image`、`Tag`），支持 Markdown 文档渲染、代码高亮与复制、21 个组件的可交互实时示例、主题/语言切换与右侧目录。
+- **构建与导出**：每包双产物 `dist/`（DOM）+ `dist-ssr/`（SSR）与类型；32 个子路径 exports（含 `reset.css`）；`browser`/`node` 条件自动切换。
+- **验证**：客户端测试 90 项 + SSR 测试 6 项全部通过；`pnpm typecheck` 全绿；`pnpm build` 全包通过；`playground`、`examples/vite-basic`、`examples/ssr-node` 构建通过；jsdom hydration 冒烟通过（`pnpm test:hydration`）；Button 样式与 Wave 波纹、Grid/Splitter/Masonry、9 个数据展示组件与 6 个反馈组件（Alert/Progress/Result/Skeleton/Spin/Watermark）已对照 antd v6.7.5 源码/实际 DOM 与 CSS 逐项核对；文档站覆盖 27 个组件的可交互示例与「反馈」分组。
+- **文档**：`README.md`、`docs/README.md`、`docs/getting-started.md`、`docs/theme.md`、`docs/i18n.md`、`docs/cssinjs.md`、`docs/ssr.md`、`docs/compatibility.md`、`docs/migration.md` 与 27 篇组件文档；Solid 2 文档站 `docs/site`（`pnpm docs:dev`，http://localhost:5174）已上线，左侧导航包含「指南 / 组件 / 布局 / 数据展示 / 反馈 / 更多」分组（布局组含 `Divider`、`Flex`、`Grid`、`Layout`、`Masonry`、`Space`、`Splitter`，数据展示组含 `Avatar`、`Badge`、`Card`、`Carousel`、`Collapse`、`Descriptions`、`Empty`、`Image`、`Tag`，反馈组含 `Alert`、`Progress`、`Result`、`Skeleton`、`Spin`、`Watermark`），支持 Markdown 文档渲染、代码高亮与复制、27 个组件的可交互实时示例、主题/语言切换与右侧目录。
 - **Solid 2 规范审计**：按 Solid 2 skills 全量审计组件库与文档站：组件顶层响应式读取改为 writable derived signal（`Button` 延迟 loading、`Typography` 编辑态）；事件处理器稳定绑定一次；effect / `onSettled` 统一返回 cleanup（loading / copy / motion 定时器）；`Divider` 等内联样式统一走 `mergeStyles`（修复 `Divider` 合并样式丢失用户 `style`）；JSX 动态 `class` 全部迁移为 Solid 原生数组/对象形式，文档站与 playground 同步修正。
 - **下一步**：按用户要求暂缓 Modal/表单输入等组件与 Playwright 视觉回归；后续聚焦反馈浮层（真实 Message/Modal/Tooltip）、`@antd-solid/foundation` 交互层、cssVar、流式 SSR 样式分块与 CI。
 
@@ -551,7 +551,7 @@ const cssText = extractStyle(cache);
 
 ### M3：反馈与展示组件
 
-- 反馈：`Alert`、`Message`、`Notification`、`Modal`、`Popconfirm`、`Progress`、`Result`、`Skeleton`、`Spin`、`Watermark`、`Drawer`、`Tooltip`、`Popover`。
+- 反馈：`Alert`、`Progress`、`Result`、`Skeleton`、`Spin`、`Watermark` 已实现并接入导出、样式、测试、文档与文档站「反馈」分组；`Message`、`Notification`、`Modal`、`Popconfirm`、`Drawer`、`Tooltip`、`Popover` 待实现。
 - 展示：`Card`、`Avatar`、`Badge`、`Tag`、`Empty`、`Descriptions`、`Collapse`、`Image`、`Carousel` 已实现；`Statistic`、`Timeline`、`Tabs`、`List`、`QRCode`、`Segmented` 待实现。
 - 验收：静态方法客户端/SSR 行为；动画与触发层复用；Portal 与 SSR 隔离。
 

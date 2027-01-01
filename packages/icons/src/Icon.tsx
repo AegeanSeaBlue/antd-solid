@@ -73,7 +73,7 @@ export function createIcon(definition: IconDefinition) {
           }}
           innerHTML={
             props.spin
-              ? `${body}<animateTransform attributeName="transform" type="rotate" from="0 512 512" to="360 512 512" dur="1s" repeatCount="indefinite"/>`
+              ? `<g><animateTransform attributeName="transform" type="rotate" from="0 512 512" to="360 512 512" dur="1s" repeatCount="indefinite"/>${body}</g>`
               : body
           }
         />

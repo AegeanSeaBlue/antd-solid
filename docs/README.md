@@ -32,6 +32,13 @@
   - [Empty 空状态](./components/empty.md)
   - [Image 图片](./components/image.md)
   - [Tag 标签](./components/tag.md)
+- 反馈：
+  - [Alert 警告提示](./components/alert.md)
+  - [Progress 进度条](./components/progress.md)
+  - [Result 结果](./components/result.md)
+  - [Skeleton 骨架屏](./components/skeleton.md)
+  - [Spin 加载中](./components/spin.md)
+  - [Watermark 水印](./components/watermark.md)
 - [App 包裹组件](./components/app.md)
 - [ConfigProvider 全局配置](./components/config-provider.md)
 

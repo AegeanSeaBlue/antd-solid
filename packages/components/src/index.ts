@@ -154,6 +154,78 @@ export type {
   CarouselDotPlacement,
   CarouselEffect,
 } from './carousel';
+export { Alert, AlertErrorBoundary } from './alert';
+export type {
+  AlertProps,
+  AlertType,
+  AlertVariant,
+  AlertClosableConfig,
+  AlertClassNames,
+  AlertStyles,
+  AlertSemanticValue,
+  AlertErrorBoundaryProps,
+} from './alert';
+export { Progress } from './progress';
+export type {
+  ProgressProps,
+  ProgressType,
+  ProgressStatus,
+  ProgressSize,
+  ProgressGradient,
+  PercentPositionType,
+  SuccessProps,
+  GapPlacement,
+  GapPosition,
+  ProgressClassNames,
+  ProgressStyles,
+  ProgressSemanticValue,
+} from './progress';
+export { Result } from './result';
+export type {
+  ResultProps,
+  ResultStatusType,
+  ExceptionStatusType,
+  ResultClassNames,
+  ResultStyles,
+  ResultSemanticValue,
+} from './result';
+export { Skeleton } from './skeleton';
+export type {
+  SkeletonProps,
+  SkeletonSize,
+  SkeletonTitleProps,
+  SkeletonParagraphProps,
+  SkeletonAvatarProps,
+  SkeletonElementConfig,
+  SkeletonElementProps,
+  SkeletonButtonProps,
+  SkeletonAvatarComponentProps,
+  SkeletonInputProps,
+  SkeletonImageProps,
+  SkeletonNodeProps,
+  SkeletonClassNames,
+  SkeletonStyles,
+  SkeletonSemanticValue,
+  SkeletonComponent,
+} from './skeleton';
+export { Spin } from './spin';
+export type {
+  SpinProps,
+  SpinSize,
+  SpinPercent,
+  SpinClassNames,
+  SpinStyles,
+  SpinSemanticValue,
+  SpinComponent,
+} from './spin';
+export { Watermark, WatermarkContext, usePanelRef } from './watermark';
+export type {
+  WatermarkProps,
+  WatermarkFont,
+  WatermarkText,
+  WatermarkContent,
+  WatermarkContextProps,
+} from './watermark';
 export { App, AppContext, useApp } from './app';
 export type {
   AppProps,

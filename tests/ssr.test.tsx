@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { renderToString } from '@solidjs/web';
 import { createCache, extractStyle, StyleProvider } from '@antd-solid/cssinjs';
 import {
+  Alert,
   App,
   Avatar,
   Badge,
@@ -18,11 +19,16 @@ import {
   Input,
   Layout,
   Masonry,
+  Progress,
+  Result,
   Row,
   Sider,
+  Skeleton,
   Space,
+  Spin,
   Splitter,
   Tag,
+  Watermark,
   darkAlgorithm,
   zhCN,
 } from 'antd-solid';
@@ -241,4 +247,56 @@ describe('SSR', () => {
     expect(styleTags).toContain('Image:');
     expect(styleTags).toContain('Carousel:');
   });
+
+  it('renders feedback components in SSR with styles', () => {
+    const cache = createCache();
+    const html = renderToString(() => (
+      <StyleProvider cache={cache}>
+        <ConfigProvider locale={zhCN}>
+          <Alert type="success" title="SSR Alert" description="Desc" showIcon closable />
+          <Progress percent={60} />
+          <Progress type="circle" percent={40} />
+          <Progress type="line" steps={4} percent={50} />
+          <Result status="404" title="SSR Result" subTitle="Missing" />
+          <Skeleton avatar active paragraph={{ rows: 2 }} />
+          <Skeleton.Button active />
+          <Spin spinning description="SSR Spin">
+            <div>Spin Child</div>
+          </Spin>
+          <Watermark content="SSR Watermark">
+            <div>Watermark Child</div>
+          </Watermark>
+        </ConfigProvider>
+      </StyleProvider>
+    ));
+    expect(html).toContain('SSR Alert');
+    expect(html).toContain('ant-alert-with-description');
+    expect(html).toContain('ant-progress-line');
+    expect(html).toContain('ant-progress-circle');
+    expect(html).toContain('ant-progress-steps');
+    expect(html).toContain('SSR Result');
+    expect(html).toContain('ant-result-404');
+    expect(html).toContain('ant-skeleton-active');
+    expect(html).toContain('ant-skeleton-button');
+    expect(html).toContain('SSR Spin');
+    expect(html).toContain('ant-spin-spinning');
+    expect(html).toContain('Watermark Child');
+
+    const css = extractStyle(cache, true);
+    expect(css).toContain('.ant-alert');
+    expect(css).toContain('.ant-progress');
+    expect(css).toContain('@keyframes antProgressLTRActive');
+    expect(css).toContain('.ant-result');
+    expect(css).toContain('.ant-skeleton');
+    expect(css).toContain('@keyframes ant-skeleton-loading');
+    expect(css).toContain('.ant-spin');
+    expect(css).toContain('@keyframes antRotate');
+    const styleTags = extractStyle(cache);
+    expect(styleTags).toContain('Alert:');
+    expect(styleTags).toContain('Progress:');
+    expect(styleTags).toContain('Result:');
+    expect(styleTags).toContain('Skeleton:');
+    expect(styleTags).toContain('Spin:');
+  });
+
 });

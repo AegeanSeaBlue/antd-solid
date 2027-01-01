@@ -26,5 +26,10 @@ describe('@antd-solid/icons', () => {
     expect(svg.getAttribute('role')).toBe('img');
     expect(svg.style.transform).toContain('rotate(45deg)');
     expect(svg.innerHTML).toContain('animateTransform');
+    // Rotation must target an inner <g> in SVG user units; animating the outer
+    // <svg> rotates it around CSS-pixel coordinates and makes it orbit/clip.
+    const group = svg.querySelector('g');
+    expect(group).toBeTruthy();
+    expect(group?.querySelector('animateTransform')).toBeTruthy();
   });
 });

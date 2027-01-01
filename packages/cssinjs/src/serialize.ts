@@ -157,13 +157,7 @@ export function serializeStyle(style: CSSObject, hashId: string): string {
       } else if (rawSelector.startsWith('@keyframes')) {
         const inner: string[] = [];
         resolveNested('', value as CSSObject, inner);
-        const body = inner
-          .map((line) => {
-            const idx = line.indexOf('{');
-            return `${line.slice(0, idx)}${line.slice(idx + 1)}`;
-          })
-          .join('');
-        chunks.push(`${rawSelector}{${body}}`);
+        chunks.push(`${rawSelector}{${inner.join('')}}`);
       } else {
         const inner: string[] = [];
         resolveNested('', value as CSSObject, inner);

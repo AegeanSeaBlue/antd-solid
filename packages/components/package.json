@@ -155,6 +155,48 @@
       "import": "./dist/app/index.js",
       "default": "./dist/app/index.js"
     },
+    "./alert": {
+      "types": "./dist/types/alert/index.d.ts",
+      "browser": "./dist/alert/index.js",
+      "node": "./dist-ssr/alert/index.js",
+      "import": "./dist/alert/index.js",
+      "default": "./dist/alert/index.js"
+    },
+    "./progress": {
+      "types": "./dist/types/progress/index.d.ts",
+      "browser": "./dist/progress/index.js",
+      "node": "./dist-ssr/progress/index.js",
+      "import": "./dist/progress/index.js",
+      "default": "./dist/progress/index.js"
+    },
+    "./result": {
+      "types": "./dist/types/result/index.d.ts",
+      "browser": "./dist/result/index.js",
+      "node": "./dist-ssr/result/index.js",
+      "import": "./dist/result/index.js",
+      "default": "./dist/result/index.js"
+    },
+    "./skeleton": {
+      "types": "./dist/types/skeleton/index.d.ts",
+      "browser": "./dist/skeleton/index.js",
+      "node": "./dist-ssr/skeleton/index.js",
+      "import": "./dist/skeleton/index.js",
+      "default": "./dist/skeleton/index.js"
+    },
+    "./spin": {
+      "types": "./dist/types/spin/index.d.ts",
+      "browser": "./dist/spin/index.js",
+      "node": "./dist-ssr/spin/index.js",
+      "import": "./dist/spin/index.js",
+      "default": "./dist/spin/index.js"
+    },
+    "./watermark": {
+      "types": "./dist/types/watermark/index.d.ts",
+      "browser": "./dist/watermark/index.js",
+      "node": "./dist-ssr/watermark/index.js",
+      "import": "./dist/watermark/index.js",
+      "default": "./dist/watermark/index.js"
+    },
     "./config-provider": {
       "types": "./dist/types/config-provider/index.d.ts",
       "browser": "./dist/config-provider/index.js",

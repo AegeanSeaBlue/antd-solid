@@ -67,7 +67,7 @@ const FEATURES = [
   {
     icon: '✂',
     title: '按需引入',
-    desc: '纯 ESM、无顶层副作用、sideEffects 仅 CSS，提供 26 个子路径导出，pnpm size 可量化各入口体积。',
+    desc: '纯 ESM、无顶层副作用、sideEffects 仅 CSS，提供 32 个子路径导出，pnpm size 可量化各入口体积。',
   },
   {
     icon: '⇄',
@@ -101,6 +101,12 @@ const COMPONENT_CARDS = [
   { slug: 'components/empty', name: 'Empty', cn: '空状态', desc: '默认/简洁 SVG 占位图、自定义图片与 footer。', badge: '已实现' },
   { slug: 'components/image', name: 'Image', cn: '图片', desc: '预览缩放旋转翻转、分组预览、占位与回退。', badge: '已实现' },
   { slug: 'components/tag', name: 'Tag', cn: '标签', desc: '变体与预设色、可关闭、链接与可选择标签组。', badge: '已实现' },
+  { slug: 'components/alert', name: 'Alert', cn: '警告提示', desc: '四种类型、变体、横幅、可关闭与 ErrorBoundary。', badge: '已实现' },
+  { slug: 'components/progress', name: 'Progress', cn: '进度条', desc: '线形/圆形/仪表盘/步骤条、渐变与成功轨道。', badge: '已实现' },
+  { slug: 'components/result', name: 'Result', cn: '结果', desc: '状态图标、403/404/500 插画、额外操作与内容区。', badge: '已实现' },
+  { slug: 'components/skeleton', name: 'Skeleton', cn: '骨架屏', desc: '头像/标题/段落组合与 Button/Avatar/Input/Image/Node。', badge: '已实现' },
+  { slug: 'components/spin', name: 'Spin', cn: '加载中', desc: '包裹遮罩、全屏、延迟、百分比与自定义指示器。', badge: '已实现' },
+  { slug: 'components/watermark', name: 'Watermark', cn: '水印', desc: '文本/多行/图片水印、防篡改观察与嵌套继承。', badge: '已实现' },
   { slug: 'components/config-provider', name: 'ConfigProvider', cn: '全局配置', desc: '主题、语言、尺寸、方向、前缀与浮层容器。', badge: '已实现' },
   { slug: 'components/app', name: 'App', cn: '包裹组件', desc: '应用级上下文与 useApp；消息浮层 UI 计划在 M3 实现。', badge: '占位' },
 ];
@@ -155,7 +161,7 @@ export function HomePage() {
           <div class="hero-meta">
             <span>✓ 无 React 运行时</span>
             <span>✓ 双端 SSR 产物</span>
-            <span>✓ 75 + 5 项测试通过</span>
+            <span>✓ 90 + 6 项测试通过</span>
           </div>
         </div>
         <div class="hero-visual">
@@ -219,7 +225,7 @@ import zhCN from 'antd-solid/locale/zh_CN';`}
       <section class="section">
         <div class="section-heading">
           <h2>组件文档</h2>
-          <p>已实现基础、布局、数据展示与配置能力，文档内含可交互的 Solid 2 示例。</p>
+          <p>已实现基础、布局、数据展示、反馈与配置能力，文档内含可交互的 Solid 2 示例。</p>
         </div>
         <div class="component-grid">
           <For each={COMPONENT_CARDS}>

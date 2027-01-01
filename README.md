@@ -5,7 +5,7 @@
 - 运行时：`solid-js@2.0.6`、`@solidjs/web@2.0.5`
 - 工具链：Vite 8 + `@solidjs/vite-plugin@3` + TypeScript 7 + Vitest 5
 - 基准：`antd@6.7.5` 的 token 与样式体系（不依赖 React）
-- 当前阶段：M0 / M2 基础设施、基础与布局组件，以及数据展示组件（Avatar、Badge、Card、Carousel、Collapse、Descriptions、Empty、Image、Tag）；另有 Button、Input、Typography、Space、Flex、Divider、Grid、Layout、Splitter、Masonry、App、ConfigProvider、主题、locale、icons、cssinjs
+- 当前阶段：M0 / M2 基础设施、基础与布局组件、数据展示组件，以及反馈组件（Alert、Progress、Result、Skeleton、Spin、Watermark）；另有 Button、Input、Typography、Space、Flex、Divider、Grid、Layout、Splitter、Masonry、App、ConfigProvider、主题、locale、icons、cssinjs
 
 ## Agent
 
@@ -127,6 +127,12 @@ pnpm size             # 输出各子路径入口的 gzip 体积
   - [Empty](./docs/components/empty.md)
   - [Image](./docs/components/image.md)
   - [Tag](./docs/components/tag.md)
+  - [Alert](./docs/components/alert.md)
+  - [Progress](./docs/components/progress.md)
+  - [Result](./docs/components/result.md)
+  - [Skeleton](./docs/components/skeleton.md)
+  - [Spin](./docs/components/spin.md)
+  - [Watermark](./docs/components/watermark.md)
   - [App](./docs/components/app.md)
   - [ConfigProvider](./docs/components/config-provider.md)
 - 设计与进度：[PLAN.md](./PLAN.md)

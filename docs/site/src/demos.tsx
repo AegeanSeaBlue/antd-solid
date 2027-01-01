@@ -1,6 +1,7 @@
 import { createSignal, onSettled, Show, For } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import {
+  Alert,
   App,
   Avatar,
   Badge,
@@ -21,13 +22,18 @@ import {
   Input,
   Layout,
   Masonry,
+  Progress,
+  Result,
   Row,
   Sider,
+  Skeleton,
   Space,
+  Spin,
   Splitter,
   Tag,
   TextArea,
   Typography,
+  Watermark,
   darkAlgorithm,
   defaultAlgorithm,
   enUS,
@@ -40,6 +46,7 @@ import {
 import type { CarouselRef } from 'antd-solid';
 import {
   InfoCircleOutlined,
+  LoadingOutlined,
   PlusOutlined,
   SearchOutlined,
 } from '@antd-solid/icons';
@@ -1238,6 +1245,367 @@ function CarouselVerticalDemo() {
   );
 }
 
+
+/* ------------------------------- Feedback ------------------------------- */
+
+function AlertDemo() {
+  return (
+    <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+      <Alert type="success" title="Success Text" />
+      <Alert type="info" title="Info Text" description="带描述的提示信息。" showIcon />
+      <Alert type="warning" title="Warning Filled" variant="filled" showIcon />
+      <Alert
+        type="error"
+        title="Error Text"
+        showIcon
+        action={
+          <Button size="small" danger>
+            重试
+          </Button>
+        }
+        closable={{ onClose: () => console.log('alert closed') }}
+      />
+      <Alert banner title="Banner 顶部公告" closable />
+      <Alert
+        type="info"
+        title="自定义图标与语义插槽"
+        icon={<InfoCircleOutlined />}
+        showIcon
+        classNames={{ root: 'demo-alert-root', title: 'demo-alert-title' }}
+        styles={{ root: { 'border-radius': '12px' }, title: { 'font-weight': 600 } }}
+      />
+    </Space>
+  );
+}
+
+function AlertClosableDemo() {
+  const [visible, setVisible] = createSignal(true);
+  return (
+    <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+      <Button size="small" onClick={() => setVisible(true)}>
+        重新显示
+      </Button>
+      <Show when={visible()}>
+        <Alert
+          type="warning"
+          title="可关闭并带回调"
+          description="关闭时触发 onClose，动画结束后触发 afterClose。"
+          showIcon
+          closable={{
+            onClose: () => console.log('onClose'),
+            afterClose: () => {
+              console.log('afterClose');
+              setVisible(false);
+            },
+          }}
+        />
+      </Show>
+      <Alert title="自定义关闭图标" closable={{ closeIcon: <span>收起</span> }} />
+      <Alert title="禁用关闭按钮" closable={{ disabled: true }} />
+      <Alert.ErrorBoundary title="子组件异常时回退" description="Alert.ErrorBoundary 捕获渲染错误">
+        <Alert type="success" title="正常子组件" />
+      </Alert.ErrorBoundary>
+    </Space>
+  );
+}
+
+function ProgressLineDemo() {
+  const [percent, setPercent] = createSignal(40);
+  return (
+    <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+      <Space wrap>
+        <Button size="small" onClick={() => setPercent(Math.max(0, percent() - 10))}>
+          -10
+        </Button>
+        <Button size="small" onClick={() => setPercent(Math.min(100, percent() + 10))}>
+          +10
+        </Button>
+        <Button size="small" onClick={() => setPercent(100)}>
+          100%
+        </Button>
+      </Space>
+      <Progress percent={percent()} />
+      <Progress percent={percent()} status="active" />
+      <Progress percent={percent()} strokeColor={{ from: '#108ee9', to: '#87d068' }} />
+      <Progress percent={percent()} success={{ percent: 80 }} />
+      <Progress percent={percent()} percentPosition={{ align: 'start', type: 'inner' }} />
+      <Progress percent={percent()} size="small" showInfo={false} railColor="#f0f0f0" />
+      <Progress percent={percent()} format={(p) => `${p} / 100`} />
+    </Space>
+  );
+}
+
+function ProgressCircleDemo() {
+  const [percent, setPercent] = createSignal(65);
+  return (
+    <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+      <Space wrap align="center">
+        <Progress type="circle" percent={percent()} size={96} />
+        <Progress
+          type="dashboard"
+          percent={percent()}
+          size={120}
+          gapDegree={90}
+          gapPlacement="bottom"
+        />
+        <Progress
+          type="circle"
+          percent={percent()}
+          size={96}
+          strokeColor={{ '0%': '#108ee9', '100%': '#87d068' }}
+        />
+        <Progress type="circle" percent={percent()} size={56} strokeWidth={8} />
+        <Progress type="circle" percent={percent()} size={16} />
+      </Space>
+      <Space wrap align="center">
+        <Progress percent={percent()} steps={6} />
+        <Progress percent={percent()} steps={{ count: 5, gap: 4 }} size="small" />
+      </Space>
+      <div>
+        <Button size="small" onClick={() => setPercent(percent() >= 100 ? 10 : percent() + 15)}>
+          调整进度
+        </Button>
+      </div>
+    </Space>
+  );
+}
+
+function ResultDemo() {
+  return (
+    <Space direction="vertical" size="large" style={{ width: '100%' }}>
+      <Result
+        status="success"
+        title="操作成功"
+        subTitle="订单号：2017182818828182881，预计 10 分钟内送达"
+        extra={<Button type="primary">返回列表</Button>}
+      />
+      <Result
+        status="404"
+        title="404"
+        subTitle="抱歉，你访问的页面不存在。"
+        extra={<Button>返回首页</Button>}
+      />
+      <Result
+        status="warning"
+        title="存在风险操作"
+        extra={
+          <Space>
+            <Button>忽略</Button>
+            <Button type="primary">继续</Button>
+          </Space>
+        }
+      >
+        <Text>children 会渲染在带背景的 body 内容区中。</Text>
+      </Result>
+    </Space>
+  );
+}
+
+function SkeletonDemo() {
+  const [loading, setLoading] = createSignal(true);
+  return (
+    <Space direction="vertical" size="large" style={{ width: '100%' }}>
+      <div>
+        <Button size="small" onClick={() => setLoading(!loading())}>
+          {loading() ? '显示真实内容' : '显示骨架屏'}
+        </Button>
+      </div>
+      <Skeleton
+        loading={loading()}
+        active
+        avatar
+        paragraph={{ rows: 3 }}
+        classNames={{ root: 'demo-skeleton-root' }}
+        styles={{ title: { height: '24px' } }}
+      >
+        <Card size="small" title="真实内容">
+          加载完成后的内容，通过 loading 在骨架屏与真实内容间切换。
+        </Card>
+      </Skeleton>
+      <Skeleton
+        active
+        round
+        title={{ width: '60%' }}
+        paragraph={{ rows: 3, width: ['100%', '100%', '75%'] }}
+      />
+    </Space>
+  );
+}
+
+function SkeletonElementDemo() {
+  return (
+    <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+      <Space wrap align="center">
+        <Skeleton.Button active />
+        <Skeleton.Button active shape="round" size="large" />
+        <Skeleton.Button shape="circle" />
+        <Skeleton.Avatar active />
+        <Skeleton.Avatar active shape="square" size="small" />
+        <Skeleton.Input active />
+        <Skeleton.Input active size="large" block style={{ width: '180px' }} />
+      </Space>
+      <Space wrap align="center">
+        <Skeleton.Image active />
+        <Skeleton.Node active style={{ width: '160px', height: '48px' }}>
+          <SearchOutlined style={{ 'font-size': '20px', color: '#bfbfbf' }} />
+        </Skeleton.Node>
+      </Space>
+    </Space>
+  );
+}
+
+function SpinDemo() {
+  const [spinning, setSpinning] = createSignal(true);
+  return (
+    <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+      <Space wrap align="center">
+        <Button size="small" onClick={() => setSpinning(!spinning())}>
+          {spinning() ? '停止加载' : '开始加载'}
+        </Button>
+        <Spin spinning={spinning()} delay={300} description="延迟 300ms" />
+        <Spin size="small" />
+        <Spin size="large" />
+        <Spin indicator={<LoadingOutlined spin style={{ 'font-size': '28px' }} />} />
+      </Space>
+      <Spin spinning={spinning()} description="内容加载中">
+        <Card size="small" title="被包裹的内容">
+          Spin 会在内容上方添加半透明遮罩并禁用交互。
+        </Card>
+      </Spin>
+    </Space>
+  );
+}
+
+function SpinPercentDemo() {
+  const [spinning, setSpinning] = createSignal(true);
+  const [percent, setPercent] = createSignal(35);
+  const [fullscreen, setFullscreen] = createSignal(false);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  onSettled(() => () => {
+    if (timer !== undefined) {
+      clearTimeout(timer);
+      timer = undefined;
+    }
+  });
+  const openFullscreen = () => {
+    setFullscreen(true);
+    if (timer !== undefined) clearTimeout(timer);
+    timer = setTimeout(() => {
+      setFullscreen(false);
+      timer = undefined;
+    }, 1600);
+  };
+  return (
+    <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+      <Space wrap align="center">
+        <Button size="small" onClick={() => setSpinning(!spinning())}>
+          切换 spinning
+        </Button>
+        <Button size="small" onClick={() => setPercent(Math.min(100, percent() + 10))}>
+          percent +10
+        </Button>
+        <Button size="small" onClick={openFullscreen}>
+          全屏加载 1.6s
+        </Button>
+        <Spin percent={percent()} description={`${percent()}%`} />
+        <Spin percent="auto" spinning={spinning()} description="auto" />
+      </Space>
+      <Spin fullscreen spinning={fullscreen()} description="全屏加载中..." />
+    </Space>
+  );
+}
+
+const demoWatermarkImage = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"><circle cx="32" cy="30" r="18" fill="rgba(22,119,255,0.25)"/><text x="56" y="36" font-size="14" fill="rgba(0,0,0,0.35)">DEMO</text></svg>',
+)}`;
+
+function WatermarkDemo() {
+  const [text, setText] = createSignal('Ant Design Solid');
+  return (
+    <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+      <div>
+        <Button
+          size="small"
+          onClick={() => setText(text() === 'Ant Design Solid' ? '内部资料 请勿外传' : 'Ant Design Solid')}
+        >
+          切换水印文案
+        </Button>
+      </div>
+      <Watermark
+        content={text()}
+        font={{ fontSize: 16, color: 'rgba(0,0,0,0.18)' }}
+        gap={[80, 80]}
+        offset={[10, 10]}
+        rotate={-22}
+      >
+        <div
+          style={{
+            height: '220px',
+            display: 'flex',
+            'align-items': 'center',
+            'justify-content': 'center',
+            background: '#fafafa',
+          }}
+        >
+          文本水印区域
+        </div>
+      </Watermark>
+    </Space>
+  );
+}
+
+function WatermarkExtraDemo() {
+  const [removed, setRemoved] = createSignal(0);
+  return (
+    <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+      <Watermark
+        content={[
+          {
+            text: '多行水印',
+            font: { fontSize: 18, fontWeight: 600, color: 'rgba(22,119,255,0.22)' },
+          },
+          { text: 'Solid 2', font: { fontSize: 12, color: 'rgba(0,0,0,0.16)' } },
+        ]}
+        gap={[100, 100]}
+        zIndex={10}
+        onRemove={() => setRemoved(removed() + 1)}
+      >
+        <div
+          style={{
+            height: '180px',
+            display: 'flex',
+            'align-items': 'center',
+            'justify-content': 'center',
+            background: '#fafafa',
+          }}
+        >
+          多行文本与逐行字体覆盖
+        </div>
+      </Watermark>
+      <Watermark
+        image={demoWatermarkImage}
+        width={120}
+        height={60}
+        gap={[60, 60]}
+        rotate={-15}
+      >
+        <div
+          style={{
+            height: '160px',
+            display: 'flex',
+            'align-items': 'center',
+            'justify-content': 'center',
+            background: '#fafafa',
+          }}
+        >
+          图片水印
+        </div>
+      </Watermark>
+      <Text type="secondary">onRemove 触发次数：{removed()}</Text>
+    </Space>
+  );
+}
+
 /* --------------------------------- Registry -------------------------------- */
 
 export const DEMOS: Record<string, DemoItem[]> = {
@@ -1951,6 +2319,165 @@ const breakpoints = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'xxxl'] as const;
 <Button onClick={() => api?.prev()}>Prev</Button>
 <Button onClick={() => api?.next()}>Next</Button>`,
       render: () => <CarouselVerticalDemo />,
+    },
+  ],
+  'components/alert': [
+    {
+      title: '类型、变体与语义插槽',
+      description: '支持四种类型、`outlined` / `filled` 变体、图标、操作区、横幅与 `classNames` / `styles`。',
+      code: `<Alert type="success" title="Success Text" />
+<Alert type="info" title="Info Text" description="带描述的提示信息。" showIcon />
+<Alert type="warning" title="Warning Filled" variant="filled" showIcon />
+<Alert type="error" title="Error" showIcon action={<Button size="small">重试</Button>} closable />
+<Alert banner title="Banner 顶部公告" closable />
+<Alert icon={<InfoCircleOutlined />} showIcon title="自定义图标"
+  classNames={{ root: 'my-alert' }} styles={{ root: { 'border-radius': '12px' } }} />`,
+      render: () => <AlertDemo />,
+    },
+    {
+      title: '可关闭、回调与错误边界',
+      description: '`closable` 支持配置对象（`closeIcon` / `onClose` / `afterClose` / `disabled`）以及 `Alert.ErrorBoundary`。',
+      code: `<Alert
+  type="warning"
+  title="可关闭并带回调"
+  showIcon
+  closable={{
+    onClose: () => console.log('onClose'),
+    afterClose: () => setVisible(false),
+  }}
+/>
+<Alert title="自定义关闭图标" closable={{ closeIcon: <span>收起</span> }} />
+<Alert title="禁用关闭按钮" closable={{ disabled: true }} />
+<Alert.ErrorBoundary title="出错了">
+  <ThrowingComponent />
+</Alert.ErrorBoundary>`,
+      render: () => <AlertClosableDemo />,
+    },
+  ],
+  'components/progress': [
+    {
+      title: '线形进度与交互控制',
+      description: '支持 `status`、渐变、成功轨道、内部文字、`format` 与尺寸。',
+      code: `const [percent, setPercent] = createSignal(40);
+
+<Button onClick={() => setPercent(Math.min(100, percent() + 10))}>+10</Button>
+<Progress percent={percent()} />
+<Progress percent={percent()} status="active" />
+<Progress percent={percent()} strokeColor={{ from: '#108ee9', to: '#87d068' }} />
+<Progress percent={percent()} success={{ percent: 80 }} />
+<Progress percent={percent()} percentPosition={{ align: 'start', type: 'inner' }} />
+<Progress percent={percent()} format={(p) => \`\${p} / 100\`} />`,
+      render: () => <ProgressLineDemo />,
+    },
+    {
+      title: '圆形、仪表盘、步骤条与小尺寸',
+      description: '`circle` / `dashboard` 支持渐变、`gapDegree` / `gapPlacement`、自定义尺寸与内联小圆；线形支持 `steps`。',
+      code: `<Progress type="circle" percent={65} size={96} />
+<Progress type="dashboard" percent={65} size={120} gapDegree={90} gapPlacement="bottom" />
+<Progress type="circle" percent={65} strokeColor={{ '0%': '#108ee9', '100%': '#87d068' }} />
+<Progress type="circle" percent={65} size={16} />
+<Progress percent={65} steps={6} />
+<Progress percent={65} steps={{ count: 5, gap: 4 }} size="small" />`,
+      render: () => <ProgressCircleDemo />,
+    },
+  ],
+  'components/result': [
+    {
+      title: '状态、插画与操作区',
+      description: '内置 success / error / info / warning 图标及 403 / 404 / 500 SVG 插画，支持 `extra` 与 `children` 内容区。',
+      code: `<Result status="success" title="操作成功" subTitle="订单号：2017182818828182881"
+  extra={<Button type="primary">返回列表</Button>} />
+<Result status="404" title="404" subTitle="页面不存在"
+  extra={<Button>返回首页</Button>} />
+<Result status="warning" title="存在风险操作" extra={<Button type="primary">继续</Button>}>
+  <Text>children 渲染在带背景的 body 内容区中。</Text>
+</Result>`,
+      render: () => <ResultDemo />,
+    },
+  ],
+  'components/skeleton': [
+    {
+      title: '骨架屏与内容切换',
+      description: '`loading` 控制骨架/内容切换，支持 `avatar`、`paragraph`、`active`、`round` 与语义插槽。',
+      code: `const [loading, setLoading] = createSignal(true);
+
+<Skeleton loading={loading()} active avatar paragraph={{ rows: 3 }}
+  classNames={{ root: 'my-skeleton' }} styles={{ title: { height: '24px' } }}>
+  <Card title="真实内容">加载完成后的内容</Card>
+</Skeleton>
+<Skeleton active round title={{ width: '60%' }}
+  paragraph={{ rows: 3, width: ['100%', '100%', '75%'] }} />`,
+      render: () => <SkeletonDemo />,
+    },
+    {
+      title: '原子骨架组件',
+      description: '`Skeleton.Button` / `Avatar` / `Input` / `Image` / `Node` 支持尺寸、形状、block 与自定义内容。',
+      code: `<Skeleton.Button active />
+<Skeleton.Button active shape="round" size="large" />
+<Skeleton.Avatar active shape="square" size="small" />
+<Skeleton.Input active size="large" block />
+<Skeleton.Image active />
+<Skeleton.Node active style={{ width: '160px', height: '48px' }}>
+  <SearchOutlined />
+</Skeleton.Node>`,
+      render: () => <SkeletonElementDemo />,
+    },
+  ],
+  'components/spin': [
+    {
+      title: '基础、包裹容器、延迟与自定义指示器',
+      description: '`spinning` 控制状态，`delay` 延迟显示，`children` 进入遮罩模式，`indicator` 替换默认 Looper。',
+      code: `const [spinning, setSpinning] = createSignal(true);
+
+<Spin spinning={spinning()} delay={300} description="延迟 300ms" />
+<Spin size="large" />
+<Spin indicator={<LoadingOutlined spin style={{ 'font-size': '28px' }} />} />
+<Spin spinning={spinning()} description="内容加载中">
+  <Card>被包裹的内容</Card>
+</Spin>`,
+      render: () => <SpinDemo />,
+    },
+    {
+      title: '百分比进度与全屏加载',
+      description: '`percent` 支持数值与 `"auto"` 自动递增；`fullscreen` 渲染全屏遮罩。',
+      code: `<Spin percent={35} description="35%" />
+<Spin percent="auto" spinning={spinning()} description="auto" />
+<Spin fullscreen spinning={fullscreen()} description="全屏加载中..." />`,
+      render: () => <SpinPercentDemo />,
+    },
+  ],
+  'components/watermark': [
+    {
+      title: '文本水印与字体/间距/旋转',
+      description: '支持 `content`、`font`、`gap`、`offset`、`rotate`、`zIndex` 与响应式更新。',
+      code: `<Watermark
+  content={text()}
+  font={{ fontSize: 16, color: 'rgba(0,0,0,0.18)' }}
+  gap={[80, 80]}
+  offset={[10, 10]}
+  rotate={-22}
+>
+  <div style={{ height: 220 }}>文本水印区域</div>
+</Watermark>`,
+      render: () => <WatermarkDemo />,
+    },
+    {
+      title: '多行内容、逐行字体与图片水印',
+      description: '`content` 支持数组与逐行 `font`；`image` 支持图片 URL，加载失败自动回退文本。',
+      code: `<Watermark
+  content={[
+    { text: '多行水印', font: { fontSize: 18, fontWeight: 600 } },
+    { text: 'Solid 2', font: { fontSize: 12 } },
+  ]}
+  gap={[100, 100]}
+  onRemove={() => setRemoved(removed() + 1)}
+>
+  <div style={{ height: 180 }} />
+</Watermark>
+<Watermark image={demoWatermarkImage} width={120} height={60} gap={[60, 60]} rotate={-15}>
+  <div style={{ height: 160 }} />
+</Watermark>`,
+      render: () => <WatermarkExtraDemo />,
     },
   ],
 };

@@ -24,6 +24,12 @@ import descriptions from '../../components/descriptions.md?raw';
 import empty from '../../components/empty.md?raw';
 import image from '../../components/image.md?raw';
 import tag from '../../components/tag.md?raw';
+import alert from '../../components/alert.md?raw';
+import progress from '../../components/progress.md?raw';
+import result from '../../components/result.md?raw';
+import skeleton from '../../components/skeleton.md?raw';
+import spin from '../../components/spin.md?raw';
+import watermark from '../../components/watermark.md?raw';
 import app from '../../components/app.md?raw';
 import configProvider from '../../components/config-provider.md?raw';
 import plan from '../../../PLAN.md?raw';
@@ -31,7 +37,7 @@ import plan from '../../../PLAN.md?raw';
 export interface DocEntry {
   slug: string;
   title: string;
-  group: '指南' | '组件' | '布局' | '数据展示' | '更多';
+  group: '指南' | '组件' | '布局' | '数据展示' | '反馈' | '更多';
   navLabel: string;
   badge?: string;
   content: string;
@@ -240,6 +246,54 @@ export const DOCS: DocEntry[] = [
     content: tag,
   },
   {
+    slug: 'components/alert',
+    title: 'Alert 警告提示',
+    navLabel: 'Alert 警告提示',
+    group: '反馈',
+    badge: '已实现',
+    content: alert,
+  },
+  {
+    slug: 'components/progress',
+    title: 'Progress 进度条',
+    navLabel: 'Progress 进度条',
+    group: '反馈',
+    badge: '已实现',
+    content: progress,
+  },
+  {
+    slug: 'components/result',
+    title: 'Result 结果',
+    navLabel: 'Result 结果',
+    group: '反馈',
+    badge: '已实现',
+    content: result,
+  },
+  {
+    slug: 'components/skeleton',
+    title: 'Skeleton 骨架屏',
+    navLabel: 'Skeleton 骨架屏',
+    group: '反馈',
+    badge: '已实现',
+    content: skeleton,
+  },
+  {
+    slug: 'components/spin',
+    title: 'Spin 加载中',
+    navLabel: 'Spin 加载中',
+    group: '反馈',
+    badge: '已实现',
+    content: spin,
+  },
+  {
+    slug: 'components/watermark',
+    title: 'Watermark 水印',
+    navLabel: 'Watermark 水印',
+    group: '反馈',
+    badge: '已实现',
+    content: watermark,
+  },
+  {
     slug: 'components/app',
     title: 'App 包裹组件',
     navLabel: 'App 包裹组件',
@@ -273,6 +327,7 @@ export const NAV_GROUPS: Array<{ label: DocEntry['group']; items: DocEntry[] }> 
   { label: '组件', items: DOCS.filter((doc) => doc.group === '组件') },
   { label: '布局', items: DOCS.filter((doc) => doc.group === '布局') },
   { label: '数据展示', items: DOCS.filter((doc) => doc.group === '数据展示') },
+  { label: '反馈', items: DOCS.filter((doc) => doc.group === '反馈') },
   { label: '更多', items: DOCS.filter((doc) => doc.group === '更多') },
 ];
 

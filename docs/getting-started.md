@@ -153,6 +153,12 @@ import Descriptions from 'antd-solid/descriptions';
 import Empty from 'antd-solid/empty';
 import Image from 'antd-solid/image';
 import Tag from 'antd-solid/tag';
+import Alert from 'antd-solid/alert';
+import Progress from 'antd-solid/progress';
+import Result from 'antd-solid/result';
+import Skeleton from 'antd-solid/skeleton';
+import Spin from 'antd-solid/spin';
+import Watermark from 'antd-solid/watermark';
 import { darkAlgorithm } from 'antd-solid/theme';
 ```
 
@@ -180,6 +186,12 @@ import { darkAlgorithm } from 'antd-solid/theme';
 | `antd-solid/empty` | `Empty`、默认/简洁占位图、样式与类型 |
 | `antd-solid/image` | `Image`、`Image.PreviewGroup`、`PreviewGroup`、样式与类型 |
 | `antd-solid/tag` | `Tag`、`Tag.CheckableTag`、`Tag.CheckableTagGroup`、样式与类型 |
+| `antd-solid/alert` | `Alert`、`Alert.ErrorBoundary`、样式与类型 |
+| `antd-solid/progress` | `Progress`、样式与类型 |
+| `antd-solid/result` | `Result`、`PRESENTED_IMAGE_403/404/500`、样式与类型 |
+| `antd-solid/skeleton` | `Skeleton`、`Skeleton.Button`/`Avatar`/`Input`/`Image`/`Node`、样式与类型 |
+| `antd-solid/spin` | `Spin`、`Spin.setDefaultIndicator`、样式与类型 |
+| `antd-solid/watermark` | `Watermark`、`WatermarkContext`、`usePanelRef`、样式与类型 |
 | `antd-solid/app` | `App`、`AppContext`、`useApp` |
 | `antd-solid/config-provider` | `ConfigProvider`（及 theme/context 工具） |
 | `antd-solid/theme` | 主题算法、token 工具与类型 |
@@ -199,6 +211,7 @@ import { darkAlgorithm } from 'antd-solid/theme';
 - 基础：`Button`、`Typography`
 - 布局：`Space`、`Flex`、`Divider`、`Grid`（`Row`/`Col`/`useBreakpoint`）、`Layout`（含 `Header`/`Content`/`Footer`/`Sider`）、`Splitter`（含 `Splitter.Panel`）、`Masonry`
 - 数据展示：`Avatar`（含 `Avatar.Group`）、`Badge`（含 `Badge.Ribbon`）、`Card`（含 `Card.Grid`/`Card.Meta`）、`Carousel`、`Collapse`（含 `Collapse.Panel`）、`Descriptions`（含 `Descriptions.Item`/`Description`）、`Empty`、`Image`（含 `Image.PreviewGroup`）、`Tag`（含 `Tag.CheckableTag`/`Tag.CheckableTagGroup`）
+- 反馈：`Alert`（含 `Alert.ErrorBoundary`）、`Progress`、`Result`、`Skeleton`（含 `Skeleton.Button`/`Avatar`/`Input`/`Image`/`Node`）、`Spin`（含 `Spin.setDefaultIndicator`）、`Watermark`（含 `WatermarkContext`/`usePanelRef`）
 - 输入：`Input`、`TextArea`
 - 应用与配置：`App`、`ConfigProvider`
 - 主题：`theme`、`darkAlgorithm`、`defaultAlgorithm`、`compactAlgorithm`、`useToken`、`useConfig`、`getDesignToken`

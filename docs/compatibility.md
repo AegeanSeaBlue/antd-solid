@@ -11,11 +11,11 @@
 | --- | --- | --- |
 | CSS-in-JS 内核 | ✅ 基础可用 | `createCache`、`StyleProvider`、`useStyleRegister`、`registerStyle`、`serializeStyle`、`extractStyle`、`:where(.hash)` 作用域、嵌套/at-rule、浏览器注入与 SSR 提取 |
 | 主题体系 | ✅ 基础可用 | seed/map/alias token、`defaultAlgorithm`、`darkAlgorithm`、`compactAlgorithm`、运行时切换、嵌套继承、组件 token 覆盖、`useToken`/`getDesignToken` |
-| 国际化 | ✅ 基础可用 | `zhCN`、`enUS`、`ConfigProvider.locale`、`useLocale`、动态切换；已覆盖 Input/Typography/Splitter/Empty/Collapse/Image/Carousel 文案 |
-| 按需引入 / tree-shaking | ✅ | ESM、26 个子路径导出（含 `reset.css`）、`sideEffects` 仅 CSS、无顶层副作用、双端构建（`browser`/`node`） |
+| 国际化 | ✅ 基础可用 | `zhCN`、`enUS`、`ConfigProvider.locale`、`useLocale`、动态切换；已覆盖 Input/Typography/Splitter/Empty/Collapse/Image/Carousel/Alert 文案 |
+| 按需引入 / tree-shaking | ✅ | ESM、32 个子路径导出（含 `reset.css`）、`sideEffects` 仅 CSS、无顶层副作用、双端构建（`browser`/`node`） |
 | SSR | ✅ | `renderToString` + 每请求 `createCache` + `extractStyle` + `generateHydrationScript` + 客户端 `hydrate`；示例与测试已验证 hydration 无警告/无重复样式 |
 | 服务端构建条件 | ✅ | `dist`（DOM，hydratable）与 `dist-ssr`（SSR，hydratable），`exports` 同时提供 `browser`/`node`/`import`/`default`/`types` |
-| 测试 | ✅ 基础 | Vitest 5 + `@solidjs/testing-library`；客户端 75 项、SSR 5 项、hydration 冒烟 7 项断言通过 |
+| 测试 | ✅ 基础 | Vitest 5 + `@solidjs/testing-library`；客户端 90 项、SSR 6 项、hydration 冒烟 7 项断言通过 |
 | 体积报告 | ✅ | `pnpm size` 输出根入口与各组件子路径 gzip 体积 |
 | 视觉回归 | ⏸ 暂缓 | 按要求暂不引入 Playwright，后续需要时再补 |
 | Lint/Prettier、changesets、CI | ⏳ 未配置 | M1 补齐 |
@@ -45,13 +45,19 @@
 | `Empty` | Empty | `PRESENTED_IMAGE_DEFAULT`/`PRESENTED_IMAGE_SIMPLE` 动态 token 着色 SVG、字符串/元素/函数自定义图片、`imageStyle`、`description` 本地化与隐藏、footer children、语义插槽、RTL | 默认 SVG 占位图按 antd 形状重绘但细节简化；无额外 Empty 预设 |
 | `Image` / `PreviewGroup` | Image | 图片占位/失败回退/error 态、封面遮罩（自定义节点与位置）、点击预览；缩放/旋转/翻转/滚轮缩放、关闭、分组切换与进度、键盘 Esc/方向键、遮罩/模糊/自定义工具栏；`PreviewGroup` 支持 children 注册与 `items`、受控 open/visible/current/onChange；SSR 首帧不渲染浮层 | 预览浮层直接渲染在组件 DOM 树内而非 Portal；未实现手势拖拽平移、Pinch 缩放与进度条动画；`preview.maskClassName` 仅保留类型 |
 | `Tag` / `CheckableTag` / `CheckableTagGroup` | Tag | `variant`（filled/solid/outlined）、预设/状态/自定义颜色与 `-inverse` 兼容、可关闭（受控 defaultPrevented）/键盘/禁用、`href` 链接、图标与自定义 closeIcon；`CheckableTag` 键盘切换；`CheckableTagGroup` 单/多选受控非受控；语义插槽与 RTL | 自定义颜色填充背景固定使用 95% 亮度 HSL（antd 按算法近似）；无 `Tag.CheckableTag` 的 `onChange` 旧值参数细节；RTL 额外类 |
+| `Alert` | Alert | `type`（success/info/warning/error）、`variant`（outlined/filled）、`title`/`message`、`description`、`showIcon`/`icon`、`action`、`banner` 默认 warning 与默认图标、`closable` 配置（`closeIcon`/`onClose`/`afterClose`/`disabled`/ARIA）与离场动画、旧 `closeText`/`closeIcon`/`onClose`/`afterClose` 兼容、`Alert.ErrorBoundary`（Solid `<Errored>`）、语义插槽、locale 关闭文案、RTL | 离场动画用定时器模拟而非 Transition 事件；`Alert.ErrorBoundary` 能力取决于 Solid `<Errored>` |
+| `Progress` | Progress | `line`/`circle`/`dashboard`、`steps`（数字或 `{count,gap}`）、`percent`/`format`/`showInfo`/`status` 自动 success、线形渐变与圆形 conic-gradient 渐变、`success` 双段轨道、`railColor`/`trailColor`、`size` 数字/元组/对象/预设、`strokeWidth`/`strokeLinecap`、`percentPosition`（inner/outer + align）、`gapDegree`/`gapPlacement`/`gapPosition`、`rounding`、≤20 内联小圆、语义插槽、`role=progressbar` ARIA、RTL、SSR 关键帧 | 渐变圆形基于 SVG mask + foreignObject 实现；与 antd 在极端 strokeLinecap/步进细节上可能存在像素差异 |
+| `Result` | Result | `status`（success/error/info/warning/403/404/500，数字或字符串）、内联 SVG 异常插画与 `PRESENTED_IMAGE_403/404/500`、`icon` 覆盖/`null`/`false` 隐藏、`title`/`subTitle`/`extra`/`children` body、语义插槽、RTL、导出 `IconMap`/`ExceptionMap` | 插画由 antd React SVG 自动转换为 Solid JSX，个别属性细节可能与上游略有差异 |
+| `Skeleton` | Skeleton | `loading`/`active`/`round`、`avatar`/`title`/`paragraph` 布尔或配置与自动推导、子组件 `Button`/`Avatar`/`Input`/`Image`/`Node`（`size` 数字/预设、`shape`、`block`、`active`、`classNames`/`styles` root/content）、主组件语义插槽、`ant-skeleton-loading` 动画、RTL | 子组件语义插槽仅支持对象形式（不支持函数式 resolver）；与 antd 自动推导规则保持一致 |
+| `Spin` | Spin | 独立/包裹/`fullscreen` 三种形态、`spinning`/`delay`、`size` 预设、`description`（及 `tip` 兼容）、自定义 `indicator` 与 `Spin.setDefaultIndicator`、`percent` 数字或 `'auto'` 自动递增（200ms 分段策略）、Looper + 圆形进度 SVG、`aria-live`/`aria-busy`/`role=progressbar`、语义插槽（root/section/indicator/description/container，兼容 tip/mask）、RTL | `percent` 进度环为内置默认指示器的一部分，自定义 `indicator` 时不显示进度环 |
+| `Watermark` | Watermark | Canvas 文本/多行逐行字体/图片水印（图片失败回退文本）、`font`/`gap`/`offset`/`rotate`/`zIndex`、Canvas 自动测量与 `width`/`height` 覆盖、MutationObserver 防篡改与 `onRemove`、根容器 `position/overflow` 守护、`inherit` + `WatermarkContext` + `usePanelRef`、客户端 effect 绘制 SSR 安全 | 水印绘制仅在客户端挂载后执行；嵌套 Watermark 各自渲染独立水印层，通过上下文注册子节点由父级统一绘制（与 antd 一致） |
 | `App` | App | 提供 `AppContext`、`useApp`、根容器 `.ant-app` 及 token 样式；`message`/`notification`/`modal` 返回安全占位句柄（`key`、`destroy()`、`then()`），可在 SSR 调用 | **消息/通知/确认框 UI 尚未实现**（占位 API，不展示任何浮层）；`AppProps` 的 `message`/`notification` 配置当前仅保留类型；`useApp` 必须在 `<App>` 内调用 |
 | `ConfigProvider` | ConfigProvider | `prefixCls`、`theme`（token/algorithm/components/inherit）、`locale`、`componentSize`、`direction`、`wave`（`disabled`/`showEffect`/`triggerType`，嵌套浅合并）、`getPopupContainer`；响应式上下文 getter；嵌套合并 | 未实现 `theme.cssVar`、`token` 合并模式（antd 的 override/merge 语义）、组件级 `ConfigProvider.config` 静态方法与 `button` 等组件默认配置对象、`modal`/`popup` 专属配置 |
 | `@antd-solid/icons` | @ant-design/icons | 24 个常用图标：`LoadingOutlined`、`SearchOutlined`、`CloseOutlined`、`CloseCircleFilled`、`CheckOutlined`、`DownOutlined`、`LeftOutlined`、`RightOutlined`、`UpOutlined`、`PlusOutlined`、`MinusOutlined`、`CopyOutlined`、`EditOutlined`、`EyeOutlined`、`EyeInvisibleOutlined`、`InfoCircleOutlined`、`CheckCircleOutlined`、`WarningOutlined`、`CloseCircleOutlined`、`ZoomInOutlined`、`ZoomOutOutlined`、`RotateLeftOutlined`、`RotateRightOutlined`、`SwapOutlined`；支持 spin/rotate/color/title/style | 静态渲染 SVG；spin 使用 SVG SMIL `animateTransform`（无 CSS 注入）；图标集合远少于全量 `@ant-design/icons`；`style` 字符串仅作用于外层 span 合并 |
 
 ### 计划中组件
 
-按 `PLAN.md` 里程碑分批交付，尚未实现：InputNumber、Checkbox、Radio、Switch、Rate、Slider、Select、AutoComplete、Mentions、Form、Alert、Message、Notification、Modal、Popconfirm、Progress、Result、Skeleton、Spin、Watermark、Drawer、Tooltip、Popover、Statistic、Timeline、Tabs、List、QRCode、Segmented、Breadcrumb、Dropdown、Menu、Pagination、Steps、Anchor、Affix、FloatButton、Tour、DatePicker/TimePicker、Calendar、Cascader、TreeSelect、Tree、Transfer、Upload、Table、ColorPicker。
+按 `PLAN.md` 里程碑分批交付，尚未实现：InputNumber、Checkbox、Radio、Switch、Rate、Slider、Select、AutoComplete、Mentions、Form、Message、Notification、Modal、Popconfirm、Drawer、Tooltip、Popover、Statistic、Timeline、Tabs、List、QRCode、Segmented、Breadcrumb、Dropdown、Menu、Pagination、Steps、Anchor、Affix、FloatButton、Tour、DatePicker/TimePicker、Calendar、Cascader、TreeSelect、Tree、Transfer、Upload、Table、ColorPicker。
 
 ## Solid 差异（与 antd/React 对比）
 
@@ -74,7 +80,7 @@
 ## 测试与验证现状
 
 - `pnpm typecheck`：4 个包全部通过。
-- `pnpm test`：客户端 75 项 + SSR 5 项全部通过；覆盖受控/非受控、事件参数、Button 样式/Wave/autoInsertSpace/loading 延迟、Grid 响应式断点与媒体查询、Splitter 拖拽/懒预览/折叠、Masonry 测量/布局/过渡，以及 9 个数据展示组件（Avatar/Badge/Card/Carousel/Collapse/Descriptions/Empty/Image/Tag）的交互与样式、主题切换、暗色/紧凑算法、locale、SSR 样式提取与缓存隔离。
+- `pnpm test`：客户端 90 项 + SSR 6 项全部通过；覆盖受控/非受控、事件参数、Button 样式/Wave/autoInsertSpace/loading 延迟、Grid 响应式断点与媒体查询、Splitter 拖拽/懒预览/折叠、Masonry 测量/布局/过渡、9 个数据展示组件（Avatar/Badge/Card/Carousel/Collapse/Descriptions/Empty/Image/Tag）以及 6 个反馈组件（Alert/Progress/Result/Skeleton/Spin/Watermark）的交互与样式、主题切换、暗色/紧凑算法、locale、SSR 样式提取与缓存隔离。
 - `pnpm build`：`cssinjs`、`foundation`、`icons`、`components` 均产出 `dist/`（及 JSX 包的 `dist-ssr/`）与类型声明；`examples/vite-basic` 消费构建产物构建成功；`examples/ssr-node` 构建并由 Node 服务端返回完整 HTML + `<style>` + hydration 脚本；使用 `pnpm test:hydration`（`scripts/hydration-smoke.mjs`）在 jsdom 中对构建产物执行 hydrate 验证：无报错/无警告、点击与输入交互生效、样式标签数量不变（无重复注入）。
 - `pnpm size`：当前 gzip 体积（minified ESM，不含 `solid-js`/`@solidjs/web`）：`antd-solid` 根入口约 74.1 kB、`button` 约 27.0 kB、`input` 约 24.9 kB、`typography` 约 24.0 kB、`space` 约 16.6 kB、`flex` 约 16.4 kB、`divider` 约 16.9 kB、`layout` 约 17.7 kB、`grid` 约 18.5 kB、`splitter` 约 28.2 kB、`masonry` 约 19.5 kB、`empty` 约 18.2 kB、`tag` 约 24.6 kB、`badge` 约 19.8 kB、`avatar` 约 18.7 kB、`card` 约 19.9 kB、`descriptions` 约 21.2 kB、`collapse` 约 24.5 kB、`image` 约 26.7 kB、`carousel` 约 19.7 kB、`app` 约 16.1 kB。其中约 16 kB 为共享的 token 派生与 CSS-in-JS 内核基线；Button 增量包含 Wave 运行时与完整变体/交互样式，Splitter/Image 增量包含交互运行时与图标依赖。
 
@@ -86,6 +92,6 @@
 4. **`Typography` 复制**：依赖 `navigator.clipboard`，不可用时静默失败但仍显示已复制图标。
 5. **`App` 反馈组件**：静态句柄为占位实现，不显示提示；依赖它们的业务逻辑需等待 M3。
 6. **构建产物位置**：与最初 PLAN 示意中的 `dist/es`、`dist/cjs`、`dist/ssr` 不同，M0 验证后确定为 `dist` + `dist-ssr` 双目录（仅 ESM，无 CJS）。`exports` 条件按 `types` → `browser` → `node` → `import` → `default` 排列。
-7. **文档站**：已提供 Solid 2 文档站 `docs/site`（`pnpm docs:dev`，http://localhost:5174），支持 Markdown 渲染、代码高亮、21 个组件的实时示例、主题/语言切换与右侧目录，左侧导航按「指南 / 组件 / 布局 / 数据展示 / 更多」分组；独立文档站部署与搜索尚未配置。
+7. **文档站**：已提供 Solid 2 文档站 `docs/site`（`pnpm docs:dev`，http://localhost:5174），支持 Markdown 渲染、代码高亮、27 个组件的实时示例、主题/语言切换与右侧目录，左侧导航按「指南 / 组件 / 布局 / 数据展示 / 反馈 / 更多」分组；独立文档站部署与搜索尚未配置。
 
 以上差异与进度以代码与测试为准，后续里程碑会回填并更新本页。
